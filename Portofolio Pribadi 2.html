@@ -1,0 +1,1327 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reski Ardiansyah | Siswa Farmasi & Aktivis</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Quicksand:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        /* VARIABEL KUSTOM - Warna Cerah & Unik */
+        :root {
+            --warna-utama: #2E8B57; /* Sea green - farmasi */
+            --warna-sekunder: #FF6B35; /* Jeruk cerah */
+            --warna-aksen: #4A90E2; /* Biru cerah */
+            --warna-gelap: #2C3E50; /* Biru tua */
+            --warna-terang: #F8F9FA; /* Putih keabu-abuan */
+            --warna-teks: #333333;
+            --warna-teks-sekunder: #666666;
+            --bayangan: 4px 6px 15px rgba(0, 0, 0, 0.08);
+            --bayangan-hover: 6px 10px 25px rgba(0, 0, 0, 0.12);
+            --transisi: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            --border-radius: 12px;
+        }
+
+        /* RESET & BASE */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 80px;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.7;
+            color: var(--warna-teks);
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(46, 139, 87, 0.05) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(255, 107, 53, 0.05) 0%, transparent 20%),
+                radial-gradient(circle at 50% 50%, rgba(74, 144, 226, 0.03) 0%, transparent 30%);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        section {
+            padding: 100px 0;
+            position: relative;
+        }
+
+        /* TYPOGRAPHY */
+        h1, h2, h3, h4, h5 {
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+
+        h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            background: linear-gradient(90deg, var(--warna-utama), var(--warna-aksen));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            display: inline-block;
+            position: relative;
+        }
+
+        h1::after {
+            content: "";
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 60%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--warna-utama), var(--warna-aksen));
+            border-radius: 2px;
+        }
+
+        h2 {
+            font-size: clamp(1.8rem, 4vw, 2.8rem);
+            color: var(--warna-gelap);
+            position: relative;
+            display: inline-block;
+            padding-bottom: 15px;
+        }
+
+        h2::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--warna-sekunder), var(--warna-aksen));
+            border-radius: 2px;
+        }
+
+        h3 {
+            font-size: 1.6rem;
+            color: var(--warna-utama);
+        }
+
+        p {
+            margin-bottom: 1.5rem;
+            color: var(--warna-teks-sekunder);
+            font-size: 1.05rem;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transisi);
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        /* BUTTON STYLES */
+        .tombol {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 32px;
+            background: linear-gradient(135deg, var(--warna-utama), #3CB371);
+            color: white;
+            border-radius: 50px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: var(--transisi);
+            box-shadow: var(--bayangan);
+            position: relative;
+            overflow: hidden;
+            font-family: 'Quicksand', sans-serif;
+            letter-spacing: 0.5px;
+        }
+
+        .tombol::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.7s;
+        }
+
+        .tombol:hover::before {
+            left: 100%;
+        }
+
+        .tombol:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: var(--bayangan-hover);
+            background: linear-gradient(135deg, #3CB371, var(--warna-utama));
+        }
+
+        .tombol-outline {
+            background: transparent;
+            border: 2px solid var(--warna-utama);
+            color: var(--warna-utama);
+        }
+
+        .tombol-outline:hover {
+            background: var(--warna-utama);
+            color: white;
+        }
+
+        /* HEADER & NAVIGASI */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 20px 0;
+            background: rgba(248, 249, 250, 0.92);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            transition: var(--transisi);
+        }
+
+        .header.scrolled {
+            padding: 15px 0;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Quicksand', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--warna-utama);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-simbol {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--warna-utama), var(--warna-aksen));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .logo-simbol::after {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 30px;
+            height: 100px;
+            background: rgba(255, 255, 255, 0.2);
+            transform: rotate(30deg);
+            transition: all 0.6s;
+        }
+
+        .logo:hover .logo-simbol::after {
+            left: 120%;
+        }
+
+        .menu-nav {
+            display: flex;
+            gap: 30px;
+        }
+
+        .menu-nav a {
+            font-weight: 600;
+            position: relative;
+            padding: 5px 0;
+        }
+
+        .menu-nav a::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--warna-sekunder);
+            transition: width 0.4s ease;
+        }
+
+        .menu-nav a:hover::after {
+            width: 100%;
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--warna-utama);
+            cursor: pointer;
+        }
+
+        /* HERO SECTION */
+        .hero {
+            padding-top: 160px;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-grafik {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .grafik-bentuk {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.1;
+            filter: blur(20px);
+        }
+
+        .bentuk-1 {
+            width: 300px;
+            height: 300px;
+            background: var(--warna-utama);
+            top: 10%;
+            right: 5%;
+            animation: mengambang 8s ease-in-out infinite;
+        }
+
+        .bentuk-2 {
+            width: 200px;
+            height: 200px;
+            background: var(--warna-sekunder);
+            bottom: 20%;
+            left: 5%;
+            animation: mengambang 10s ease-in-out infinite reverse;
+        }
+
+        .bentuk-3 {
+            width: 150px;
+            height: 150px;
+            background: var(--warna-aksen);
+            top: 50%;
+            right: 20%;
+            animation: mengambang 12s ease-in-out infinite;
+        }
+
+        @keyframes mengambang {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-30px) rotate(5deg); }
+        }
+
+        .hero-konten {
+            max-width: 750px;
+            position: relative;
+        }
+
+        .hero-subjudul {
+            font-size: 1.3rem;
+            color: var(--warna-sekunder);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .hero-subjudul::before {
+            content: "";
+            width: 40px;
+            height: 3px;
+            background: var(--warna-sekunder);
+        }
+
+        .hero-deskripsi {
+            font-size: 1.2rem;
+            margin-bottom: 35px;
+            line-height: 1.8;
+        }
+
+        .highlight {
+            color: var(--warna-utama);
+            font-weight: 600;
+            background: rgba(46, 139, 87, 0.1);
+            padding: 0 5px;
+            border-radius: 4px;
+        }
+
+        .tombol-grup {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        /* TENTANG SAYA */
+        .tentang {
+            background: white;
+            border-radius: 30px;
+            margin: 30px;
+            box-shadow: var(--bayangan);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .tentang::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 8px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--warna-utama), var(--warna-aksen));
+        }
+
+        .tentang-konten {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .foto-profil {
+            position: relative;
+            text-align: center;
+        }
+
+        .frame-foto {
+            width: 320px;
+            height: 320px;
+            margin: 0 auto;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--warna-utama), var(--warna-aksen));
+            padding: 8px;
+            position: relative;
+            box-shadow: var(--bayangan-hover);
+            animation: berputar 20s linear infinite;
+        }
+
+        @keyframes berputar {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .frame-foto::before {
+            content: "";
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            right: -10px;
+            bottom: -10px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--warna-sekunder), var(--warna-aksen), var(--warna-utama));
+            z-index: -1;
+            opacity: 0.5;
+            filter: blur(15px);
+        }
+
+        .foto-dalam {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #e9ecef, #f8f9fa);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .ikon-profil {
+            font-size: 8rem;
+            color: var(--warna-utama);
+            opacity: 0.7;
+        }
+
+        .info-pendidikan {
+            background: rgba(46, 139, 87, 0.05);
+            padding: 25px;
+            border-radius: var(--border-radius);
+            border-left: 4px solid var(--warna-utama);
+            margin-top: 30px;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .info-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .info-item i {
+            width: 40px;
+            height: 40px;
+            background: var(--warna-utama);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* KETERAMPILAN */
+        .keterampilan {
+            position: relative;
+        }
+
+        .kartu-keterampilan {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 35px;
+            box-shadow: var(--bayangan);
+            transition: var(--transisi);
+            height: 100%;
+            border-top: 4px solid transparent;
+        }
+
+        .kartu-keterampilan:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--bayangan-hover);
+            border-top-color: var(--warna-sekunder);
+        }
+
+        .ikon-keterampilan {
+            font-size: 2.8rem;
+            color: var(--warna-utama);
+            margin-bottom: 20px;
+            display: inline-block;
+            padding: 15px;
+            background: rgba(46, 139, 87, 0.1);
+            border-radius: 50%;
+        }
+
+        .daftar-keterampilan {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .tag-keterampilan {
+            background: rgba(46, 139, 87, 0.1);
+            color: var(--warna-utama);
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: var(--transisi);
+            border: 1px solid transparent;
+        }
+
+        .tag-keterampilan:hover {
+            background: var(--warna-utama);
+            color: white;
+            transform: scale(1.05);
+        }
+
+        .grid-keterampilan {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        /* ORGANISASI */
+        .organisasi {
+            background: linear-gradient(135deg, rgba(46, 139, 87, 0.03) 0%, rgba(74, 144, 226, 0.03) 100%);
+            border-radius: 30px;
+            margin: 30px;
+        }
+
+        .timeline {
+            position: relative;
+            max-width: 900px;
+            margin: 60px auto 0;
+        }
+
+        .timeline::before {
+            content: "";
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(to bottom, var(--warna-utama), var(--warna-aksen));
+            transform: translateX(-50%);
+        }
+
+        .item-organisasi {
+            margin-bottom: 60px;
+            position: relative;
+            width: calc(50% - 40px);
+        }
+
+        .item-organisasi:nth-child(odd) {
+            margin-left: auto;
+        }
+
+        .item-organisasi:nth-child(even) {
+            margin-right: auto;
+        }
+
+        .konten-organisasi {
+            background: white;
+            padding: 30px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--bayangan);
+            position: relative;
+            border-left: 4px solid var(--warna-sekunder);
+        }
+
+        .item-organisasi:nth-child(even) .konten-organisasi {
+            border-left: none;
+            border-right: 4px solid var(--warna-aksen);
+        }
+
+        .marker-organisasi {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: white;
+            border: 4px solid var(--warna-utama);
+            border-radius: 50%;
+            top: 20px;
+            z-index: 1;
+        }
+
+        .item-organisasi:nth-child(odd) .marker-organisasi {
+            right: -50px;
+        }
+
+        .item-organisasi:nth-child(even) .marker-organisasi {
+            left: -50px;
+        }
+
+        .periode {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--warna-sekunder), #FF8C42);
+            color: white;
+            padding: 6px 15px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+
+        /* KONTAK */
+        .kontak {
+            text-align: center;
+        }
+
+        .kartu-kontak {
+            background: white;
+            padding: 40px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--bayangan);
+            transition: var(--transisi);
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .kartu-kontak::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--warna-utama), var(--warna-sekunder), var(--warna-aksen));
+        }
+
+        .kartu-kontak:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--bayangan-hover);
+        }
+
+        .info-kontak {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .item-kontak {
+            background: rgba(46, 139, 87, 0.05);
+            padding: 30px;
+            border-radius: var(--border-radius);
+            transition: var(--transisi);
+        }
+
+        .item-kontak:hover {
+            background: rgba(46, 139, 87, 0.1);
+            transform: translateY(-5px);
+        }
+
+        .item-kontak i {
+            font-size: 2.5rem;
+            color: var(--warna-utama);
+            margin-bottom: 20px;
+        }
+
+        /* FOOTER */
+        .footer {
+            background: var(--warna-gelap);
+            color: white;
+            padding: 70px 0 30px;
+            text-align: center;
+        }
+
+        .footer-konten {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .footer .logo {
+            color: white;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+
+        .footer .logo-simbol {
+            background: linear-gradient(135deg, var(--warna-sekunder), var(--warna-aksen));
+        }
+
+        .sosial-media {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 40px 0;
+        }
+
+        .link-sosial {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            transition: var(--transisi);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .link-sosial::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--warna-sekunder), var(--warna-aksen));
+            opacity: 0;
+            transition: var(--transisi);
+        }
+
+        .link-sosial:hover::before {
+            opacity: 1;
+        }
+
+        .link-sosial i {
+            position: relative;
+            z-index: 1;
+        }
+
+        .link-sosial:hover {
+            transform: translateY(-5px) scale(1.1);
+        }
+
+        .hak-cipta {
+            margin-top: 40px;
+            padding-top: 25px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+        }
+
+        .hak-cipta span {
+            color: var(--warna-sekunder);
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 992px) {
+            .tentang-konten {
+                grid-template-columns: 1fr;
+                gap: 50px;
+            }
+            
+            .frame-foto {
+                width: 280px;
+                height: 280px;
+            }
+            
+            .timeline::before {
+                left: 30px;
+            }
+            
+            .item-organisasi {
+                width: calc(100% - 80px);
+                margin-left: 80px !important;
+                margin-right: 0 !important;
+            }
+            
+            .marker-organisasi {
+                left: -50px !important;
+                right: auto !important;
+            }
+            
+            .item-organisasi:nth-child(even) .konten-organisasi {
+                border-right: none;
+                border-left: 4px solid var(--warna-aksen);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+            
+            .menu-nav {
+                position: fixed;
+                top: 80px;
+                left: 0;
+                width: 100%;
+                background: rgba(248, 249, 250, 0.98);
+                backdrop-filter: blur(15px);
+                flex-direction: column;
+                align-items: center;
+                padding: 20px 0;
+                gap: 0;
+                transform: translateY(-100%);
+                opacity: 0;
+                transition: all 0.4s ease;
+                box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+                z-index: 999;
+            }
+            
+            .menu-nav.active {
+                transform: translateY(0);
+                opacity: 1;
+            }
+            
+            .menu-nav li {
+                width: 100%;
+                text-align: center;
+                border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            }
+            
+            .menu-nav a {
+                display: block;
+                padding: 18px 0;
+            }
+            
+            .menu-nav a::after {
+                display: none;
+            }
+            
+            .hero {
+                padding-top: 140px;
+            }
+            
+            .tombol-grup {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .tentang, .organisasi {
+                margin: 15px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            h2 {
+                font-size: 1.8rem;
+            }
+            
+            section {
+                padding: 70px 0;
+            }
+            
+            .kartu-keterampilan, .konten-organisasi, .kartu-kontak {
+                padding: 25px;
+            }
+            
+            .frame-foto {
+                width: 240px;
+                height: 240px;
+            }
+            
+            .ikon-profil {
+                font-size: 6rem;
+            }
+        }
+
+        /* ANIMASI SCROLL */
+        [data-aos] {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        [data-aos].aos-animate {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header class="header" id="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="#home" class="logo">
+                    <div class="logo-simbol">R</div>
+                    <span>Reski Ardiansyah</span>
+                </a>
+                
+                <button class="menu-toggle" id="menuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                
+                <ul class="menu-nav" id="menuNav">
+                    <li><a href="#home">Beranda</a></li>
+                    <li><a href="#tentang">Tentang Saya</a></li>
+                    <li><a href="#keterampilan">Keterampilan</a></li>
+                    <li><a href="#organisasi">Organisasi</a></li>
+                    <li><a href="#kontak">Kontak</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-grafik">
+            <div class="grafik-bentuk bentuk-1"></div>
+            <div class="grafik-bentuk bentuk-2"></div>
+            <div class="grafik-bentuk bentuk-3"></div>
+        </div>
+        
+        <div class="container">
+            <div class="hero-konten" data-aos>
+                <div class="hero-subjudul">Halo, saya</div>
+                <h1>Reski Ardiansyah</h1>
+                <p class="hero-deskripsi">
+                    Siswa <span class="highlight">Farmasi SMK Negeri 3 Bantaeng</span> yang aktif dalam berbagai organisasi. 
+                    Saya memiliki minat dalam <span class="highlight">public speaking</span>, pengembangan web, dan seni budaya lokal. 
+                    Sebagai pemimpin muda, saya terus belajar untuk berkontribusi dalam masyarakat.
+                </p>
+                
+                <div class="tombol-grup">
+                    <a href="#organisasi" class="tombol">
+                        <i class="fas fa-users"></i>
+                        <span>Lihat Pengalaman Organisasi</span>
+                    </a>
+                    <a href="#kontak" class="tombol tombol-outline">
+                        <i class="fas fa-envelope"></i>
+                        <span>Hubungi Saya</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tentang Saya -->
+    <section class="tentang" id="tentang">
+        <div class="container">
+            <h2 data-aos>Tentang Saya</h2>
+            
+            <div class="tentang-konten">
+                <div class="foto-profil" data-aos>
+                    <div class="frame-foto">
+                        <div class="foto-dalam">
+                            <i class="fas fa-user-graduate ikon-profil"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="info-pendidikan">
+                        <div class="info-item">
+                            <i class="fas fa-graduation-cap"></i>
+                            <div>
+                                <h4>SMK Negeri 3 Bantaeng</h4>
+                                <p>Jurusan Farmasi - Kelas X</p>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div>
+                                <h4>Bantaeng, Sulawesi Selatan</h4>
+                                <p>Butta Toa - Tanah Tua</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="tentang-teks" data-aos>
+                    <p>
+                        Saya adalah siswa kelas X di SMK Negeri 3 Bantaeng dengan jurusan Farmasi. 
+                        Selain fokus pada pendidikan formal, saya aktif dalam berbagai kegiatan 
+                        organisasi sekolah yang mengembangkan keterampilan kepemimpinan dan sosial.
+                    </p>
+                    <p>
+                        Sejak kecil, saya tertarik pada dunia public speaking dan teknologi. 
+                        Saya percaya bahwa kemampuan berkomunikasi yang baik adalah kunci untuk 
+                        menyampaikan ide dan memimpin perubahan.
+                    </p>
+                    <p>
+                        Di luar akademik, saya mengembangkan keterampilan dalam pembuatan website 
+                        sederhana dan aktif melestarikan seni budaya melalui sanggar seni. 
+                        Saya melihat setiap pengalaman sebagai peluang untuk belajar dan tumbuh.
+                    </p>
+                    
+                    <div class="tombol-grup" style="margin-top: 30px;">
+                        <a href="#keterampilan" class="tombol">
+                            <i class="fas fa-star"></i>
+                            <span>Keterampilan Saya</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Keterampilan -->
+    <section class="keterampilan" id="keterampilan">
+        <div class="container">
+            <h2 data-aos>Keterampilan</h2>
+            
+            <div class="grid-keterampilan">
+                <!-- Public Speaking -->
+                <div class="kartu-keterampilan" data-aos>
+                    <div class="ikon-keterampilan">
+                        <i class="fas fa-bullhorn"></i>
+                    </div>
+                    <h3>Public Speaking</h3>
+                    <p>Kemampuan menyampaikan ide, mempresentasikan, dan memimpin diskusi di depan audiens dengan percaya diri dan efektif.</p>
+                    <div class="daftar-keterampilan">
+                        <span class="tag-keterampilan">Presentasi</span>
+                        <span class="tag-keterampilan">Moderator</span>
+                        <span class="tag-keterampilan">MC Acara</span>
+                        <span class="tag-keterampilan">Debat</span>
+                        <span class="tag-keterampilan">Komunikasi Publik</span>
+                    </div>
+                </div>
+                
+                <!-- Web Development -->
+                <div class="kartu-keterampilan" data-aos>
+                    <div class="ikon-keterampilan">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <h3>Pengembangan Web</h3>
+                    <p>Membuat website sederhana dengan HTML, CSS, dan dasar-dasar JavaScript untuk menampilkan informasi secara visual menarik.</p>
+                    <div class="daftar-keterampilan">
+                        <span class="tag-keterampilan">HTML</span>
+                        <span class="tag-keterampilan">CSS</span>
+                        <span class="tag-keterampilan">Desain Web</span>
+                        <span class="tag-keterampilan">Website Sederhana</span>
+                        <span class="tag-keterampilan">UI/UX Dasar</span>
+                    </div>
+                </div>
+                
+                <!-- Kepemimpinan & Organisasi -->
+                <div class="kartu-keterampilan" data-aos>
+                    <div class="ikon-keterampilan">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>Kepemimpinan & Organisasi</h3>
+                    <p>Memimpin tim, mengkoordinasikan kegiatan, dan berkolaborasi dalam berbagai organisasi untuk mencapai tujuan bersama.</p>
+                    <div class="daftar-keterampilan">
+                        <span class="tag-keterampilan">Manajemen Tim</span>
+                        <span class="tag-keterampilan">Koordinasi Acara</span>
+                        <span class="tag-keterampilan">Humas</span>
+                        <span class="tag-keterampilan">Dokumentasi</span>
+                        <span class="tag-keterampilan">Perencanaan</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Organisasi -->
+    <section class="organisasi" id="organisasi">
+        <div class="container">
+            <h2 data-aos>Pengalaman Organisasi</h2>
+            
+            <div class="timeline">
+                <!-- OSIS -->
+                <div class="item-organisasi" data-aos>
+                    <div class="konten-organisasi">
+                        <span class="periode">2025 - Sekarang</span>
+                        <h3>Wakil Ketua OSIS</h3>
+                        <h4>SMK Negeri 3 Bantaeng - Periode 2025/2026</h4>
+                        <p>Bertanggung jawab membantu ketua OSIS dalam mengkoordinasikan seluruh program kerja, memimpin rapat, dan mewakili OSIS dalam berbagai kegiatan sekolah dan eksternal.</p>
+                        <p><strong>Pencapaian:</strong> Mengorganisir 3 kegiatan besar sekolah dengan partisipasi 500+ siswa.</p>
+                    </div>
+                    <div class="marker-organisasi"></div>
+                </div>
+                
+                <!-- PMR -->
+                <div class="item-organisasi" data-aos>
+                    <div class="konten-organisasi">
+                        <span class="periode">2025 - Sekarang</span>
+                        <h3>Ketua Divisi Peralatan PMR</h3>
+                        <h4>Palang Merah Remaja (PMR) SMK Negeri 3 Bantaeng</h4>
+                        <p>Mengelola inventaris peralatan PMR, memastikan ketersediaan dan kondisi alat siap pakai untuk semua kegiatan dan pelatihan.</p>
+                        <p><strong>Pencapaian:</strong> Membuat sistem inventaris digital untuk memudahkan pelacakan peralatan.</p>
+                    </div>
+                    <div class="marker-organisasi"></div>
+                </div>
+                
+                <!-- ROHIS -->
+                <div class="item-organisasi" data-aos>
+                    <div class="konten-organisasi">
+                        <span class="periode">2025 - Sekarang</span>
+                        <h3>Ketua Divisi Dokumentasi & HUMAS ROHIS</h3>
+                        <h4>Rohani Islam (ROHIS) SMK Negeri 3 Bantaeng</h4>
+                        <p>Mendokumentasikan seluruh kegiatan ROHIS dan menjalin hubungan baik dengan pihak internal maupun eksternal sekolah untuk mendukung program kerja.</p>
+                        <p><strong>Pencapaian:</strong> Meningkatkan dokumentasi kegiatan dengan foto dan video berkualitas.</p>
+                    </div>
+                    <div class="marker-organisasi"></div>
+                </div>
+                
+                <!-- Sanggar Seni -->
+                <div class="item-organisasi" data-aos>
+                    <div class="konten-organisasi">
+                        <span class="periode">2025 - Sekarang</span>
+                        <h3>Anggota Divisi Musik</h3>
+                        <h4>Sanggar Seni Tuma'Buttayya Ri Bantayan</h4>
+                        <p>Berpartisipasi dalam melestarikan dan mengembangkan seni budaya Bantaeng melalui musik tradisional dan modern dalam berbagai pertunjukan.</p>
+                        <p><strong>Pencapaian:</strong> Tampil dalam 5 acara budaya daerah selama 6 bulan terakhir.</p>
+                    </div>
+                    <div class="marker-organisasi"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Kontak -->
+    <section class="kontak" id="kontak">
+        <div class="container">
+            <h2 data-aos>Hubungi Saya</h2>
+            <p data-aos style="max-width: 700px; margin: 0 auto 30px;">Mari terhubung untuk berdiskusi, berkolaborasi, atau sekadar berbagi ide!</p>
+            
+            <div class="kartu-kontak" data-aos>
+                <div class="info-kontak">
+                    <div class="item-kontak">
+                        <i class="fas fa-envelope"></i>
+                        <h3>Email</h3>
+                        <p>ar0236879@gmail.com</p>
+                        <small>Tersedia untuk diskusi dan kolaborasi</small>
+                    </div>
+                    
+                    <div class="item-kontak">
+                        <i class="fas fa-school"></i>
+                        <h3>Sekolah</h3>
+                        <p>SMK Negeri 3 Bantaeng</p>
+                        <small>Jurusan Farmasi - Kelas X</small>
+                    </div>
+                    
+                    <div class="item-kontak">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <h3>Lokasi</h3>
+                        <p>Bantaeng, Sulawesi Selatan</p>
+                        <small>Butta Toa - Tanah Tua</small>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 40px;">
+                    <a href="mailto:ar0236879@gmail.com" class="tombol">
+                        <i class="fas fa-paper-plane"></i>
+                        <span>Kirim Email</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-konten">
+                <a href="#home" class="logo">
+                    <div class="logo-simbol">R</div>
+                    <span>Reski Ardiansyah</span>
+                </a>
+                
+                <p style="color: rgba(255, 255, 255, 0.8); margin: 20px 0 30px; max-width: 600px; margin-left: auto; margin-right: auto;">
+                    Siswa Farmasi yang aktif berorganisasi dengan semangat belajar tinggi dan komitmen untuk berkembang serta berkontribusi dalam masyarakat.
+                </p>
+                
+                <div class="sosial-media">
+                    <a href="mailto:ar0236879@gmail.com" class="link-sosial">
+                        <i class="fas fa-envelope"></i>
+                    </a>
+                    <a href="#" class="link-sosial">
+                        <i class="fab fa-whatsapp"></i>
+                    </a>
+                    <a href="#" class="link-sosial">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                    <a href="#" class="link-sosial">
+                        <i class="fab fa-github"></i>
+                    </a>
+                </div>
+                
+                <div class="hak-cipta">
+                    <p>&copy; 2024 <span>Reski Ardiansyah</span>. Semua hak dilindungi.</p>
+                    <p>Email: <span>ar0236879@gmail.com</span> | Dibuat dengan semangat belajar dan ❤️ untuk Bantaeng.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Font Awesome untuk ikon -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+
+    <script>
+        // Mobile Menu Toggle
+        const menuToggle = document.getElementById('menuToggle');
+        const menuNav = document.getElementById('menuNav');
+        
+        menuToggle.addEventListener('click', () => {
+            menuNav.classList.toggle('active');
+            menuToggle.querySelector('i').classList.toggle('fa-bars');
+            menuToggle.querySelector('i').classList.toggle('fa-times');
+        });
+        
+        // Tutup mobile menu saat klik link
+        document.querySelectorAll('.menu-nav a').forEach(link => {
+            link.addEventListener('click', () => {
+                menuNav.classList.remove('active');
+                menuToggle.querySelector('i').classList.add('fa-bars');
+                menuToggle.querySelector('i').classList.remove('fa-times');
+            });
+        });
+        
+        // Header scroll effect
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('header');
+            if (window.scrollY > 100) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+        
+        // Animasi Scroll Sederhana (tanpa library)
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('aos-animate');
+                }
+            });
+        }, observerOptions);
+        
+        // Observe semua elemen dengan data-aos
+        document.querySelectorAll('[data-aos]').forEach(el => {
+            observer.observe(el);
+        });
+        
+        // Smooth scroll untuk anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Efek interaktif pada kartu keterampilan
+        document.querySelectorAll('.kartu-keterampilan, .item-kontak').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-10px)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0)';
+            });
+        });
+        
+        // Animasi untuk logo saat hover
+        const logoSymbol = document.querySelector('.logo-simbol');
+        if (logoSymbol) {
+            logoSymbol.addEventListener('mouseenter', function() {
+                this.style.transform = 'rotate(15deg) scale(1.1)';
+            });
+            
+            logoSymbol.addEventListener('mouseleave', function() {
+                this.style.transform = 'rotate(0) scale(1)';
+            });
+        }
+        
+        // Konfirmasi klik email
+        const emailLink = document.querySelector('a[href^="mailto"]');
+        if (emailLink) {
+            emailLink.addEventListener('click', function(e) {
+                console.log('Membuka aplikasi email untuk mengirim pesan ke ar0236879@gmail.com');
+            });
+        }
+    </script>
+</body>
+</html>
